@@ -9,8 +9,12 @@ export function Photo({ image, eager = false, ...props }) {
     loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} width="1448" height="1086" {...props} />;
 }
 
-function Mark() {
-  return <span className="studio-mark" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>;
+function BrandLogo() {
+  return (
+    <a className="wordmark" href="/" aria-label="Mosaic Studio home">
+      <img src="/brand/logo.svg" alt="" width="316" height="48" />
+    </a>
+  );
 }
 
 export function Header({ page }) {
@@ -19,7 +23,7 @@ export function Header({ page }) {
     <a className="skip" href="#main">Skip to content</a>
     <header className="studio-header" onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}>
       <div className="wrap header-inner">
-        <a className="wordmark" href="/" aria-label="Mosaic Studio home"><Mark /><span>Mosaic<span className="wordmark-studio"> Studio</span></span></a>
+        <BrandLogo />
         <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"} <span aria-hidden="true">{open ? "×" : "☰"}</span></button>
         <nav id="main-nav" aria-label="Main navigation" className={open ? "nav-open" : ""} onClick={() => setOpen(false)}>
           <a href="/#weddings" aria-current={page === "wedding" ? "page" : undefined}>Weddings</a>
@@ -38,7 +42,7 @@ export function Footer() {
   return <footer className="studio-footer">
     <div className="wrap">
       <div className="footer-main">
-        <div><a className="wordmark" href="/"><Mark />Mosaic Studio</a><p>Your moments. One bigger picture.</p></div>
+        <div><BrandLogo /><p>Your moments. One bigger picture.</p></div>
         <div className="footer-links"><a href="/#weddings">Weddings</a><a href="/events/">Corporate events</a><a href="/digital/">Photo gifts</a><a href="/#about">About the studio</a></div>
         <div><p>Made with care in Ireland.</p><a href={`mailto:${EMAIL}`}>{EMAIL}</a>{INSTAGRAM_URL && <p><a href={INSTAGRAM_URL}>Instagram</a></p>}</div>
       </div>

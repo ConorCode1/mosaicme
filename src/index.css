@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600&display=swap");
 
 :root {
   font-family: "Manrope", Arial, sans-serif;
@@ -16,7 +16,7 @@
   --peach: #ead4c7;
   --muted: #565e56;
   --line: #d7d2c5;
-  --serif: "Newsreader", Georgia, serif;
+  --display: "Outfit", "Manrope", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
