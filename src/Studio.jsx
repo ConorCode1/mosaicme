@@ -12,7 +12,7 @@ export function Photo({ image, eager = false, ...props }) {
 function BrandLogo() {
   return (
     <a className="wordmark" href="/" aria-label="Mosaic Studio home">
-      <img src="/brand/logo.svg" alt="" width="316" height="48" />
+      <img src="/brand/logo.svg" alt="" width="306" height="48" />
     </a>
   );
 }

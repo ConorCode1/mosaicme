@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Mosaic Studio symbol">
-  <title>Mosaic Studio symbol</title>
-  <path fill="#193e35" d="M3 5h10v23H3zM3 31h10v12H3zM16 5l7 10v17l-7-10zM35 5h10v23H35zM35 31h10v12H35z"/>
-  <path fill="#aa482f" d="M25 15l7-10v17l-7 10z"/>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mosaic symbol" viewBox="0 0 48.00 48">
+  <rect x="4" y="4" width="18" height="18" rx="0" fill="#193e35"/>
+  <rect x="25" y="4" width="18" height="18" rx="0" fill="#193e35"/>
+  <rect x="4" y="25" width="18" height="18" rx="0" fill="#193e35"/>
+  <rect x="26" y="26" width="18" height="18" rx="0" fill="#aa482f" transform="rotate(-10 35.0 35.0)"/>
 </svg>
