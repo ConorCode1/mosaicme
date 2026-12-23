@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { Header, Footer, Photo, FAQ, Enquiry, OtherExperiences } from "./Studio.jsx";
 import { images } from "./studioImages.js";
-import { weddingPackages } from "./siteConfig.js";
+import { weddingExperience } from "./siteConfig.js";
 
 const questions = [
   ["Can we choose the main picture?", "Absolutely. Choose a favourite portrait of the two of you and we’ll help you find an image that works beautifully as a mosaic."],
@@ -12,23 +11,34 @@ const questions = [
   ["Can we order a mosaic without a wedding?", "Yes. Our personalised digital mosaics are available separately, and we also offer live experiences for other events."],
 ];
 
-function Packages({ onSelect }) {
-  return <section className="packages-section section" id="pricing">
-    <div className="wrap">
-      <div className="section-lead centered"><p className="eyebrow">Wedding packages</p><h2>Make it your own.</h2><p>Choose an experience to suit your celebration. We'll confirm the details and final price for your venue and guest numbers.</p></div>
-      <div className="packages-grid">{weddingPackages.map((item, index) => <article className={index === 1 ? "package featured" : "package"} key={item.name}>
-        {index === 1 && <span className="package-label">Signature experience</span>}
-        <h3>{item.name}</h3><div className="package-price"><span>From</span> €{item.price}</div>
-        <ul><li>{item.duration} of live mosaic creation</li><li>{item.size}</li><li>Dedicated attendant & setup</li><li>Personalised portrait design</li><li>Printed tiles & finished artwork</li>{item.extra && <li>{item.extra}</li>}</ul>
-        <a className="button" href="#enquire" onClick={() => onSelect(item.name)}>Check availability <span>↗</span></a>
-      </article>)}</div>
-      <p className="section-note">Travel, dimensions and additional requirements are confirmed in your individual quote.</p>
-    </div>
-  </section>;
+function WeddingOffer() {
+  return (
+    <section className="packages-section section" id="pricing">
+      <div className="wrap offer-layout">
+        <div>
+          <p className="eyebrow">The wedding experience</p>
+          <h2>One beautiful keepsake, created together.</h2>
+          <p>We bring everything needed to make your wedding mosaic, guide your guests as they add their photos and leave you with your finished artwork to take home.</p>
+          <p>We'll confirm the artwork size, availability and any travel costs when you enquire.</p>
+        </div>
+        <article className="package">
+          <h3>{weddingExperience.name}</h3>
+          <div className="package-price">€{weddingExperience.price}</div>
+          <ul>
+            <li>{weddingExperience.duration} of live mosaic creation</li>
+            <li>Dedicated attendant and setup</li>
+            <li>Personalised portrait design</li>
+            <li>Printed photo tiles for your guests</li>
+            <li>Finished physical mosaic to take home</li>
+          </ul>
+          <a className="button" href="#enquire">Check your date <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+  );
 }
 
 export default function App() {
-  const [selectedPackage, setSelectedPackage] = useState("");
   return <>
     <Header page="wedding" />
     <main id="main">
@@ -37,7 +47,7 @@ export default function App() {
           <p className="eyebrow">Live wedding photo mosaics in Ireland</p>
           <h1>A portrait of you,<br/><em>made by your guests.</em></h1>
           <p className="intro">Your favourite people become part of your favourite picture. A live photo experience for your wedding, and a piece of art to keep for all the years after.</p>
-          <p className="hero-price"><a className="price-link" href="#pricing">Hosted weddings from €{weddingPackages[0].price}</a></p>
+          <p className="hero-price"><a className="price-link" href="#pricing">Live wedding experience · €{weddingExperience.price}</a></p>
           <div className="actions"><a className="button" href="#enquire">Check your date <span>↗</span></a><a className="text-link" href="#how-it-works">See how it works <span>↓</span></a></div>
         </div>
         <figure className="hero-figure"><Photo image={images.hero} eager /><figcaption>Example wedding mosaic · One photo at a time.</figcaption></figure>
@@ -56,14 +66,14 @@ export default function App() {
           <article><span>03</span><h3>Reveal the picture.</h3><p>As guests add their tiles, your chosen portrait comes to life.</p></article>
         </div>
       </section>
-      <Packages onSelect={setSelectedPackage} />
+      <WeddingOffer />
       <section className="wrap section story-section" id="about">
         <div className="story-picture"><Photo image={images.reveal} /></div>
         <div><p className="eyebrow">The idea behind Mosaic Studio</p><h2>Art made from the people you love.</h2><p>We're an Irish creative studio bringing people and photographs together. We believe the most meaningful artwork is made from the moments you already share.</p><p>We work with you to choose the right portrait, plan the experience and create a keepsake that's entirely personal to your celebration.</p><a className="text-link" href="#enquire">Let's talk about your wedding ↗</a></div>
       </section>
       <OtherExperiences />
       <FAQ items={questions} />
-      <Enquiry type="wedding" selectedPackage={selectedPackage} onPackageChange={setSelectedPackage} />
+      <Enquiry type="wedding" />
     </main>
     <Footer />
   </>;

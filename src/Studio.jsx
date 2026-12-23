@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { EMAIL, INSTAGRAM_URL, emailLink, weddingPackages, giftPackage } from "./siteConfig.js";
+import { EMAIL, INSTAGRAM_URL, emailLink, weddingExperience, giftPackage } from "./siteConfig.js";
 import { images } from "./studioImages.js";
 import "./App.css";
 
@@ -58,7 +58,7 @@ export function FAQ({ items }) {
   </section>;
 }
 
-export function Enquiry({ type, selectedPackage = "", onPackageChange }) {
+export function Enquiry({ type }) {
   const isGift = type === "gift";
   const isEvent = type === "event";
   const kind = isGift ? "digital mosaic" : isEvent ? "corporate event" : "wedding";
@@ -68,7 +68,8 @@ export function Enquiry({ type, selectedPackage = "", onPackageChange }) {
   function submit(event) {
     event.preventDefault();
     const entries = Array.from(new FormData(event.currentTarget).entries());
-    const lines = ["Hi Mosaic Studio,", "", `I'd like to enquire about a ${kind}.`, "", ...entries.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`), "", "Thank you!"];
+    const request = `I'd like to enquire about a ${kind}.`;
+    const lines = ["Hi Mosaic Studio,", "", request, "", ...entries.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`), "", "Thank you!"];
     setDraft(lines.join("\n"));
     setCopied(false);
     window.location.href = emailLink(`Mosaic Studio | ${kind} enquiry`, lines);
@@ -80,7 +81,7 @@ export function Enquiry({ type, selectedPackage = "", onPackageChange }) {
       <div className="enquiry-copy">
         <p className="eyebrow">{isGift ? "A gift made for them" : "Let's make something together"}</p>
         <h2>{isGift ? "Start your mosaic." : isEvent ? "Bring your people together." : "Let's check your date."}</h2>
-        <p>{isGift ? "Tell us what you have in mind and when you need it. We’ll confirm your order and the best way to share your photographs." : isEvent ? "Share a few details about your event. We'll discuss the setup, options and a tailored quote." : "Tell us about your wedding. We'll confirm availability, artwork size, travel and your final quote."}</p>
+        <p>{isGift ? "Tell us what you have in mind and when you need it. We’ll confirm your order and the best way to share your photographs." : isEvent ? "Share a few details about your event. We'll discuss the setup and a tailored quote." : "Tell us about your wedding. We'll confirm availability, artwork size, travel and your final quote."}</p>
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </div>
       <form className="enquiry-form" onSubmit={submit}>
@@ -91,9 +92,8 @@ export function Enquiry({ type, selectedPackage = "", onPackageChange }) {
           <label>{isGift ? "Date needed (optional)" : "Event date"}<input name={isGift ? "Date needed" : "Event date"} type="date" required={!isGift} /></label>
           {isGift ? <label>Occasion<input name="Occasion" placeholder="Anniversary, birthday…" /></label> : <>
             <label>Venue or county<input name="Location" placeholder="Undecided is fine" required /></label>
-            <label>Approximate guests<select name="Guest numbers" defaultValue="" required><option value="" disabled>Select guest range</option><option>Under 75</option><option>75–150</option><option>150–250</option><option>250+</option><option>Not sure yet</option></select></label>
+            <label className={isEvent ? undefined : "full"}>Approximate guests<select name="Guest numbers" defaultValue="" required><option value="" disabled>Select guest range</option><option>Under 75</option><option>75–150</option><option>150–250</option><option>250+</option><option>Not sure yet</option></select></label>
           </>}
-          {!isGift && !isEvent && <label>Package<select name="Package" value={selectedPackage} onChange={event => onPackageChange(event.target.value)}><option value="">Help me choose</option>{weddingPackages.map(item => <option key={item.name} value={item.name}>{item.name} · from €{item.price}</option>)}</select></label>}
           <label className="full">Anything else? (optional)<textarea name="Message" rows="3" /></label>
         </div>
         <button className="button" type="submit">{isGift ? "Prepare order by email" : "Send enquiry by email"} <span>↗</span></button>
@@ -106,9 +106,9 @@ export function Enquiry({ type, selectedPackage = "", onPackageChange }) {
 
 export function OtherExperiences({ page = "wedding" }) {
   const cards = [
-    { type: "wedding", title: "Weddings", description: "A portrait of you, made by your guests.", href: "/", image: images.hero },
-    { type: "event", title: "Corporate events", description: "Bring your team or your brand to life, one photo at a time.", href: "/events/", image: images.detail },
-    { type: "gift", title: "Personalised photo gifts", description: `Their favourite memories, made into art. Digital mosaics from €${giftPackage.price}.`, href: "/digital/", image: images.gift },
+    { type: "wedding", title: "Weddings", description: `A portrait of you, made by your guests. Live wedding experience for €${weddingExperience.price}.`, href: "/", image: images.hero },
+    { type: "event", title: "Corporate events", description: "Bring your team or your brand to life, one photo at a time. Tailored quote for your event.", href: "/events/", image: images.detail },
+    { type: "gift", title: "Personalised photo gifts", description: `Their favourite memories, made into art. Digital mosaics for €${giftPackage.price}.`, href: "/digital/", image: images.gift },
   ];
   return <section className="wrap section other-section"><div className="section-lead"><p className="eyebrow">More ways to make a mosaic</p><h2>There's a picture for every occasion.</h2></div><div className="other-grid">{cards.filter(card => card.type !== page).map(card => <a className="experience-card" id={card.type === "gift" ? "digital-mosaics" : card.type === "event" ? "events" : undefined} href={card.href} key={card.type}><Photo image={card.image} /><div><h3>{card.title} <span>↗</span></h3><p>{card.description}</p></div></a>)}</div></section>;
 }
