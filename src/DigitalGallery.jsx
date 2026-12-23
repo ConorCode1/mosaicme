@@ -8,28 +8,23 @@ import ryan from "./assets/images/ryan-black2.webp";
 import scot from "./assets/images/scot-canvas.webp";
 import ski from "./assets/images/ski-black.webp";
 
-// Temporary examples reuse existing files. Replace the sources and alt text
-// here with your digital artwork. Add or remove entries as your gallery grows.
+import skiThumb from "./assets/images/studio/ski-black-thumb.jpg";
+import scotThumb from "./assets/images/studio/scot-canvas-thumb.jpg";
+import ryanThumb from "./assets/images/studio/ryan-black2-thumb.jpg";
+import epThumb from "./assets/images/studio/ep-black2-thumb.jpg";
+import hammockThumb from "./assets/images/studio/hammock-thumb.jpg";
+import daraThumb from "./assets/images/studio/dara-thumb.jpg";
+import eiffelThumb from "./assets/images/studio/paris-black-thumb.jpg";
+
+// Keep gallery thumbnails lightweight and load original artwork in the zoom viewer.
 const photos = [
-  { src: ski, alt: "A personalised photo mosaic of a couple" },
-  {
-    src: scot,
-    alt: "A close-up of the small photos that form a mosaic portrait",
-  },
-  { src: ryan, alt: "A couple looking at their photo mosaic" },
-  { src: ep, alt: "A photo mosaic displayed at a celebration" },
-  {
-    src: hammock,
-    alt: "Individual photos arranged into a larger portrait",
-  },
-  {
-    src: dara,
-    alt: "A finished portrait made from a collection of photos",
-  },
-  {
-    src: eiffel,
-    alt: "A finished portrait made from a collection of photos",
-  },
+  { src: ski, thumb: skiThumb, alt: "Framed personalised mosaic artwork" },
+  { src: scot, thumb: scotThumb, alt: "A couple's mosaic portrait displayed on canvas" },
+  { src: ryan, thumb: ryanThumb, alt: "Framed personalised mosaic portrait" },
+  { src: ep, thumb: epThumb, alt: "A colourful framed photo mosaic" },
+  { src: hammock, thumb: hammockThumb, alt: "Personalised mosaic created from smaller photographs" },
+  { src: dara, thumb: daraThumb, alt: "Photo mosaic portrait" },
+  { src: eiffel, thumb: eiffelThumb, alt: "Framed mosaic artwork made from a collection of photos" },
 ];
 
 function MosaicViewer({ initialPhoto, onClose }) {
@@ -382,7 +377,7 @@ export default function DigitalGallery() {
             onClick={() => setSelectedPhoto(index)}
           >
             <img
-              src={photo.src}
+              src={photo.thumb}
               alt={photo.alt}
               width="1448"
               height="1086"
